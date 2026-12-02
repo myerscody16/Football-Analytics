@@ -25,3 +25,7 @@ code. Add an entry whenever a PR makes or changes a decision.
 | 17 | API key in Azure Key Vault; Claude Code calls the API only via `scripts/fetch.py` | Public repo; key never in context or files |
 | 18 | ML: xG and match outcome models, built by hand (no AutoML) | Portfolio value |
 | 19 | No sports betting content | Scope decision |
+| 20 | Terraform split into `bootstrap` (local state, once), `platform` (Azure) and `workspace` (Unity Catalog) stacks, one state per env | Databricks provider needs the workspace URL before planning |
+| 21 | Serverless workspaces created with `azapi` (`computeMode = Serverless`) | `azurerm_databricks_workspace` can't set compute mode |
+| 22 | Catalog managed storage in each env's own ADLS account, not workspace default storage; all UC securables `ISOLATED` | Shared regional metastore; data survives workspace rebuilds |
+| 23 | CI identity via GitHub OIDC, scoped to test/prod resource groups; dev applied locally | No stored secrets; least privilege |

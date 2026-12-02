@@ -42,7 +42,9 @@
       "Bash(databricks bundle run *)",
       "Bash(git push *)",
       "Bash(gh pr create *)",
-      "Bash(gh pr merge *)"
+      "Bash(gh pr merge *)",
+      "Bash(./infra/terraform/tf.sh dev *)",
+      "Bash(./tf.sh dev *)"
     ],
     "deny": [
       "Read(./**/.env)",
@@ -78,7 +80,9 @@
       "Bash(git push * main)",
       "Bash(git push * --force*)",
       "Bash(git reset --hard *)",
-      "Bash(rm -rf *)"
+      "Bash(rm -rf *)",
+      "Bash(*tf.sh test *)",
+      "Bash(*tf.sh prod *)"
     ]
   },
   "hooks": {
