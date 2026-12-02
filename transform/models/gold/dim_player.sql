@@ -1,0 +1,2 @@
+-- TODO(stage 1): dim_player. Vendor-neutral gold model.
+-- Grain: one row per player (stage 1 if shot maps need player names).

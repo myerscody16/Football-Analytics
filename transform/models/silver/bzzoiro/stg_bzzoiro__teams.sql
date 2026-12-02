@@ -1,0 +1,2 @@
+-- TODO(stage 1): clean and type bronze.bzzoiro teams.
+-- Grain: one row per vendor team; names, short codes.

@@ -1,0 +1,2 @@
+-- TODO(stage 1): fct_match_event. Vendor-neutral gold model.
+-- Grain: one row per key event (goals, cards, subs); tag: matchday.

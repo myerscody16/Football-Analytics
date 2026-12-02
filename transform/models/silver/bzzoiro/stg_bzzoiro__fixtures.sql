@@ -1,0 +1,2 @@
+-- TODO(stage 1): clean and type bronze.bzzoiro fixtures.
+-- Grain: one row per vendor fixture; typed kickoff (UTC), status, home/away team ids.

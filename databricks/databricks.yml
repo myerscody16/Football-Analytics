@@ -1,0 +1,17 @@
+# Databricks bundle for Football-Analytics: jobs, schedules and job code.
+# Infrastructure (workspaces, catalogs, storage, grants, SQL warehouse) is Terraform's
+# job (infra/terraform). The bundle deploys what runs *inside* a workspace.
+#
+# TODO(stage 1):
+# bundle:
+#   name: football-analytics
+# include:
+#   - resources/*.yml
+# variables:
+#   catalog: per-target catalog name (pitch_dev / pitch_test / pitch_prod)
+#   warehouse_id: serverless SQL warehouse created by Terraform
+# targets:
+#   dev:  mode development, workspace host dbw-pitch-dev, runs as the developer
+#   test: mode production, deployed by CI on merge to main, runs as the CI service principal
+#   prod: mode production, deployed by CI after manual approval, runs as the CI service principal
+# Schedules are paused in dev and test; only prod schedules run unattended.

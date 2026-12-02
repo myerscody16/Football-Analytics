@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks scans history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: pre-commit/action@v3.0.1
+        env:
+          SKIP: no-commit-to-branch
+
+  # TODO(stage 1): add jobs as each component becomes real code:
+  # - unit-tests: uv sync && uv run pytest (ingestion, scripts)
+  # - dbt: uv run dbt parse (no warehouse needed) and sqlfluff/dbt-checkpoint if useful
+  # - bundle: databricks bundle validate -t test
+  # - docker: build the ingestion image (no push on PRs)

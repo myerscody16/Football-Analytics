@@ -1,0 +1,12 @@
+# Copy to transform/profiles.yml (gitignored) for local dev runs.
+# TODO(stage 1): fill in once the dev workspace exists.
+# football_analytics:
+#   target: dev
+#   outputs:
+#     dev:
+#       type: databricks
+#       catalog: pitch_dev
+#       schema: silver
+#       host: "{{ env_var('DATABRICKS_HOST') }}"
+#       http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"   # serverless SQL warehouse
+#       auth_type: oauth   # browser-based U2M login, no personal access token on disk

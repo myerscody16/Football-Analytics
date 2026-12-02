@@ -1,0 +1,7 @@
+# TODO(stage 1): scheduled transformation after batch ingestion lands.
+# Tasks:
+#   1. dbt task: `dbt build --select silver gold` against the serverless SQL warehouse
+#      (Databricks dbt task installs dbt-databricks in the job environment).
+#   2. (stage 3) refresh metric views if needed.
+# Trigger: file arrival on the bronze landing path, or a schedule shortly after the
+# Container Apps batch job. Pick whichever is cheaper; document in docs/decisions.md.
