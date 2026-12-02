@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(uv sync *)",
+      "Bash(uv lock *)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run python scripts/fetch.py *)",
+      "Bash(uv run python scripts/profile_raw.py *)",
+      "Bash(uv run dbt parse *)",
+      "Bash(uv run dbt compile *)",
+      "Bash(uv run dbt ls *)",
+      "Bash(uv run dbt deps *)",
+      "Bash(uv run dbt docs generate *)",
+      "Bash(pre-commit run *)",
+      "Bash(terraform fmt *)",
+      "Bash(terraform validate *)",
+      "Bash(databricks bundle validate *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git checkout -b *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)"
+    ],
+    "ask": [
+      "Bash(uv add *)",
+      "Bash(uv run dbt build *)",
+      "Bash(uv run dbt run *)",
+      "Bash(uv run dbt test *)",
+      "Bash(uv run dbt seed *)",
+      "Bash(terraform init *)",
+      "Bash(terraform plan *)",
+      "Bash(terraform apply *)",
+      "Bash(terraform import *)",
+      "Bash(terraform state *)",
+      "Bash(databricks bundle deploy *)",
+      "Bash(databricks bundle run *)",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(./**/*.tfstate)",
+      "Read(./**/*.tfstate.*)",
+      "Read(./**/*.auto.tfvars)",
+      "Read(./**/.terraform/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.databrickscfg)",
+      "Read(~/.ssh/**)",
+      "Bash(printenv *)",
+      "Bash(env)",
+      "Bash(set)",
+      "Bash(export -p)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(az keyvault secret show *)",
+      "Bash(az keyvault secret download *)",
+      "Bash(az account get-access-token *)",
+      "Bash(databricks auth token *)",
+      "Bash(databricks secrets get-secret *)",
+      "Bash(databricks bundle deploy *prod*)",
+      "Bash(databricks bundle deploy *test*)",
+      "Bash(databricks bundle destroy *)",
+      "Bash(terraform destroy *)",
+      "Bash(terraform *prod* apply *)",
+      "Bash(terraform *test* apply *)",
+      "Bash(terraform output *)",
+      "Bash(terraform state pull *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * main)",
+      "Bash(git push * --force*)",
+      "Bash(git reset --hard *)",
+      "Bash(rm -rf *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_secrets.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python \"$CLAUDE_PROJECT_DIR/.claude/hooks/format_on_edit.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
