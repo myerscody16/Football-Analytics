@@ -1,0 +1,2 @@
+-- TODO(stage 1): override dbt's default schema naming so custom schemas map exactly to
+-- bronze / silver / gold inside the environment's catalog (no "<target>_silver").

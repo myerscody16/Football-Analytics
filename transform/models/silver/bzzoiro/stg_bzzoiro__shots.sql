@@ -1,0 +1,2 @@
+-- TODO(stage 1): clean and type bronze.bzzoiro shots.
+-- Grain: one row per shot; x/y normalised to a 0-100 pitch, xG, outcome, body part.

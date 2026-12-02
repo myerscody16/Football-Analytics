@@ -1,0 +1,3 @@
+# TODO(stage 1): one-off / on-change job that registers bronze external tables.
+# Task: run src/bronze/register_external_tables.sql on the serverless SQL warehouse
+# for the target catalog. Idempotent (CREATE TABLE IF NOT EXISTS ... LOCATION ...).

@@ -1,0 +1,4 @@
+# TODO(stage 3): Databricks metric view over gold.fct_match + dim_team.
+# Dimensions: team, season, matchday, home/away, opponent.
+# Measures: points, goals for/against, xG for/against, xG difference, win rate,
+#           points per game, rolling-5 form.

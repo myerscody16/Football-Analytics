@@ -1,0 +1,44 @@
+# Root dev environment for the repo: lint, tests, dbt and local tooling.
+# Deployable components (ingestion/, ml/) carry their own pyproject.toml so their
+# container images and Databricks environments stay small.
+[project]
+name = "football-analytics"
+version = "0.1.0"
+description = "Portfolio data platform: Premier League and Manchester United analytics on Azure Databricks"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11",
+    "pytest>=8",
+    "pre-commit>=4",
+    # Exploration: profile saved API responses locally (scripts/profile_raw.py)
+    "duckdb>=1.2",
+    # Key Vault access for scripts/fetch.py (uses your `az login`, never a key in env)
+    "azure-identity>=1.19",
+    "azure-keyvault-secrets>=4.9",
+    "httpx>=0.28",
+    # dbt Core with the Databricks adapter; pinned minor keeps Core and adapter in step
+    "dbt-databricks~=1.10",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["transform/target", "transform/dbt_packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "PT"]
+ignore = ["S101"]  # asserts are fine in tests
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["ingestion/tests", "scripts/tests"]
+addopts = "-ra"

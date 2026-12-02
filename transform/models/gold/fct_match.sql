@@ -1,0 +1,2 @@
+-- TODO(stage 1): fct_match. Vendor-neutral gold model.
+-- Grain: one row per match; score, xG for/against per side; tag: matchday.

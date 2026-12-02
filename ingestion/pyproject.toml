@@ -1,0 +1,9 @@
+# TODO(stage 1): package definition for the ingestion container.
+# [project] name = "pitch-ingest", requires-python >=3.12
+# dependencies:
+#   httpx (vendor HTTP), websockets (matchday push stream), azure-identity,
+#   azure-keyvault-secrets, azure-storage-file-datalake (raw JSON),
+#   deltalake (append to bronze external tables), pydantic (record validation),
+#   atproto or a firehose client (Bluesky fan posts, stage 2)
+# [project.scripts] pitch-batch = "pitch_ingest.batch.main:run",
+#                   pitch-stream = "pitch_ingest.stream.main:run"

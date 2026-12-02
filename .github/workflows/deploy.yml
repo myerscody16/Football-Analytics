@@ -1,0 +1,19 @@
+name: deploy
+
+# TODO(stage 1): deployment pipeline. Placeholder only; it does nothing yet.
+# - on push to main: build + push ingestion image, `databricks bundle deploy -t test`,
+#   run smoke tests (dbt build on a small slice, row-count checks).
+# - then a `prod` job bound to the `prod` GitHub environment with required reviewers
+#   (the manual approval gate), running the same steps with -t prod.
+# - Auth: GitHub OIDC federated credentials to Azure and Databricks; no stored secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deployment pipeline not implemented yet (stage 1)."

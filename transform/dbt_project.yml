@@ -1,0 +1,13 @@
+# TODO(stage 1): dbt project config.
+# name: football_analytics
+# profile: football_analytics
+# models:
+#   football_analytics:
+#     silver:
+#       +schema: silver
+#       +materialized: view (stg_) / table or incremental (int_)
+#     gold:
+#       +schema: gold
+#       +materialized: table (dim_) / incremental merge (fct_)
+# Schemas resolve to pitch_<env>.silver / pitch_<env>.gold via
+# macros/generate_schema_name.sql (no target-name prefixes).
