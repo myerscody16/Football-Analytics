@@ -8,6 +8,7 @@ Lint problems are left for `pre-commit` and CI to report.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import shutil
 import subprocess
@@ -18,10 +19,9 @@ from pathlib import Path
 def run(cmd: list[str]) -> None:
     if shutil.which(cmd[0]) is None:
         return
-    try:
-        subprocess.run(cmd, check=False, capture_output=True, timeout=25)
-    except (OSError, subprocess.TimeoutExpired):
-        pass
+    # cmd is built from fixed tool names plus a path Claude just wrote; no shell involved.
+    with contextlib.suppress(OSError, subprocess.TimeoutExpired):
+        subprocess.run(cmd, check=False, capture_output=True, timeout=25)  # noqa: S603
 
 
 def main() -> None:
