@@ -1,0 +1,105 @@
+name: terraform
+
+# validate: every PR that touches infra/terraform (no cloud access needed)
+# plan:     every such PR, for test and prod, once CI is enabled (vars.TF_CI_ENABLED)
+# apply:    on merge to main -> test, then prod after a required reviewer approves the
+#           `prod` GitHub environment. Dev is applied from the developer's machine.
+#
+# Auth is GitHub OIDC -> Entra app sp-pitch-ci (created by infra/terraform/bootstrap).
+# IDs are stored as *secrets* so GitHub masks them in public logs.
+
+on:
+  pull_request:
+    paths: ["infra/terraform/**", ".github/workflows/terraform.yml"]
+  push:
+    branches: [main]
+    paths: ["infra/terraform/**", ".github/workflows/terraform.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-${{ github.ref }}
+  cancel-in-progress: false # never cancel an apply halfway
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+  DATABRICKS_AUTH_TYPE: github-oidc-azure
+  TF_VAR_developer_user_name: ${{ secrets.TF_DEVELOPER_USER_NAME }}
+  TF_VAR_budget_contact_email: ${{ secrets.TF_BUDGET_CONTACT_EMAIL }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: fmt
+        run: terraform fmt -check -recursive infra/terraform
+      - name: validate
+        run: |
+          for dir in bootstrap stacks/platform stacks/workspace; do
+            echo "::group::$dir"
+            terraform -chdir="infra/terraform/$dir" init -backend=false -input=false
+            terraform -chdir="infra/terraform/$dir" validate
+            echo "::endgroup::"
+          done
+
+  plan:
+    if: github.event_name == 'pull_request' && vars.TF_CI_ENABLED == 'true'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [test, prod]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - name: plan platform
+        run: ./infra/terraform/tf.sh ${{ matrix.env }} platform plan -lock=false -no-color
+      - name: plan workspace
+        # Fails until the platform stack has been applied once for this environment.
+        run: ./infra/terraform/tf.sh ${{ matrix.env }} workspace plan -lock=false -no-color
+
+  apply-test:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.TF_CI_ENABLED == 'true'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: test
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - run: ./infra/terraform/tf.sh test platform apply -auto-approve -no-color
+      - run: ./infra/terraform/tf.sh test workspace apply -auto-approve -no-color
+
+  apply-prod:
+    needs: apply-test
+    runs-on: ubuntu-latest
+    environment: prod # configure required reviewers on this environment: the manual gate
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - run: ./infra/terraform/tf.sh prod platform apply -auto-approve -no-color
+      - run: ./infra/terraform/tf.sh prod workspace apply -auto-approve -no-color

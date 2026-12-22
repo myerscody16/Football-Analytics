@@ -102,7 +102,7 @@ cd transform && uv run dbt build --target dev   # asks first; costs warehouse ti
 
 databricks bundle validate -t dev         # from databricks/
 terraform fmt -recursive infra/terraform
-cd infra/terraform/<stack> && terraform validate
+./infra/terraform/tf.sh dev <platform|workspace> plan   # asks first; dev only
 pre-commit run --all-files                # gitleaks, ruff, formatting
 ```
 
