@@ -1,0 +1,2 @@
+-- TODO(stage 1): one row per match, combining fixtures with final results and, after
+-- the post-match batch, supersede any stream-derived values (batch is source of truth).

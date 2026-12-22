@@ -1,0 +1,3 @@
+# TODO(stage 3): metric view for single-match questions ("how did the last game go?").
+# Built on gold.fct_match, fct_shot, fct_match_event.
+# Measures: shots, shots on target, xG, big chances, cards; by team and half.

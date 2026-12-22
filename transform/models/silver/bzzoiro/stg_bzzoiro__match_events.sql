@@ -1,0 +1,2 @@
+-- TODO(stage 1): clean and type bronze.bzzoiro match_events.
+-- Grain: one row per event; minute, type, team, player; dedupe stream vs batch.

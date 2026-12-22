@@ -1,0 +1,2 @@
+-- TODO(stage 1): dim_competition. Vendor-neutral gold model.
+-- Grain: one row per competition-season.

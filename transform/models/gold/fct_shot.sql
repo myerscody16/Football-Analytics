@@ -1,0 +1,2 @@
+-- TODO(stage 1): fct_shot. Vendor-neutral gold model.
+-- Grain: one row per shot; pitch x/y, xG, outcome; feeds the shot map; tag: matchday.

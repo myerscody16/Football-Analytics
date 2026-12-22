@@ -1,0 +1,9 @@
+# TODO(stage 1): declare bronze external tables as dbt sources.
+# version: 2
+# sources:
+#   - name: bzzoiro
+#     database: "{{ target.catalog }}"
+#     schema: bronze
+#     tables: fixtures, results, standings, teams, match_events, shots,
+#             (stage 2) live_events, fan_posts
+#     freshness checks on _ingested_at (warn 26h, error 50h for daily datasets)

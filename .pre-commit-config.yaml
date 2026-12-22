@@ -1,0 +1,41 @@
+# Install once with: uv run pre-commit install   (or pipx install pre-commit)
+# Run on everything: pre-commit run --all-files
+# Update pinned versions: pre-commit autoupdate
+repos:
+  # Block committed secrets before they ever reach the public repo.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+        args: [--unsafe] # allow custom tags used by some Azure/Databricks YAML
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500] # catches accidentally committed API payloads
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # Belt and braces for the gitignored data folder.
+  - repo: local
+    hooks:
+      - id: no-raw-data
+        name: Block files under data/
+        entry: Files under data/ must not be committed (vendor data, see CLAUDE.md)
+        language: fail
+        files: ^data/

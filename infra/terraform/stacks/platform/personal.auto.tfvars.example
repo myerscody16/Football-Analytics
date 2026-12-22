@@ -1,0 +1,2 @@
+# Copy to personal.auto.tfvars (gitignored). Never commit the copy.
+budget_contact_email = "you@example.com"

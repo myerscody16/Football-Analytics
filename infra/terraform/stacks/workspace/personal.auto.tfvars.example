@@ -1,0 +1,2 @@
+# Copy to personal.auto.tfvars (gitignored). Never commit the copy.
+developer_user_name = "you@example.com"
