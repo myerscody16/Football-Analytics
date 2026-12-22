@@ -1,0 +1,5 @@
+# TODO(stage 2): matchday dbt refreshes for Man United games.
+# Two runs per match only (half time and full time) to keep compute cost down:
+#   `dbt build --select tag:matchday`
+# Triggered by the stream job when it sees the half-time / full-time events
+# (Jobs API run-now with the job's id), not by a polling schedule.

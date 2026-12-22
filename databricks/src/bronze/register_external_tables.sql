@@ -1,0 +1,6 @@
+-- TODO(stage 1): register bronze external Delta tables written by the ingestion jobs.
+-- One statement per dataset, parameterised by catalog and storage path, e.g.
+--   create table if not exists ${catalog}.bronze.bzzoiro_fixtures
+--   location 'abfss://bronze@stpitch<env>.dfs.core.windows.net/bzzoiro/fixtures';
+-- Tables are vendor-shaped; the external location and storage credential come from
+-- Terraform (infra/terraform/stacks/workspace).

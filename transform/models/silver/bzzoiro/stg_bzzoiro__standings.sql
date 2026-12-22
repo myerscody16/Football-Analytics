@@ -1,0 +1,2 @@
+-- TODO(stage 1): clean and type bronze.bzzoiro standings.
+-- Grain: one row per team per competition per snapshot date.

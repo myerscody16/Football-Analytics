@@ -1,0 +1,2 @@
+-- TODO(stage 1): fct_league_table. Vendor-neutral gold model.
+-- Grain: one row per team per matchday; points, GD, position.

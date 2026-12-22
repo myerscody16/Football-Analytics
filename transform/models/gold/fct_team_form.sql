@@ -1,0 +1,2 @@
+-- TODO(stage 1): fct_team_form. Vendor-neutral gold model.
+-- Grain: one row per team per match; rolling last-5 results and xG trend.

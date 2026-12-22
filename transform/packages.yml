@@ -1,0 +1,3 @@
+# TODO(stage 1): dbt packages, pinned.
+# - dbt-labs/dbt_utils (surrogate keys, generic tests)
+# - optionally metaplane/dbt_expectations for distribution tests on xG values

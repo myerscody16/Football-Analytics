@@ -1,0 +1,2 @@
+-- TODO(stage 1): dim_team. Vendor-neutral gold model.
+-- Grain: one row per team; vendor-neutral team_id, name, short name, crest url.
